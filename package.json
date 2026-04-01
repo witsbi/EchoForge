@@ -1,0 +1,21 @@
+{
+  "name": "echoforge-sdk",
+  "version": "1.0.0",
+  "description": "Minimal SDK for defining workers and running worker actions locally with structure, validation, and traceable execution.",
+  "main": "index.js",
+  "bin": {
+    "forge": "./bin/forge.js"
+  },
+  "scripts": {
+    "test": "node tests/sdk.test.js"
+  },
+  "keywords": [
+    "workers",
+    "sdk",
+    "agents",
+    "echoforge",
+    "echoforge"
+  ],
+  "author": "EchoForge",
+  "license": "MIT"
+}
