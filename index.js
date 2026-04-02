@@ -7,19 +7,16 @@ const { createForge }         = require("./src/createForge")
 const { validateArgs }        = require("./src/validator")
 const { createDefaultLogger } = require("./src/logger")
 const { createTraceId }       = require("./src/trace")
-const { CODES, ForgeError }   = require("./src/errors")
+const { CODES, ForgeError, EchoError, createError } = require("./src/errors")
 
 module.exports = {
-    // Core API
-    defineWorker,
-    createForge,
+    // ── Core API ────────────────────────────────────────────────────────────
+    defineWorker,    // defineWorker({ id, actions }) → WorkerDefinition
+    createForge,     // createForge({ workers, hooks? }) → Forge runtime
 
-    // Utilities (for advanced usage)
-    validateArgs,
-    createDefaultLogger,
-    createTraceId,
-
-    // Error model
-    CODES,
-    ForgeError
+    // ── Error model ─────────────────────────────────────────────────────────
+    EchoError,       // Shared structured error class
+    ForgeError,      // ForgeError (extends EchoError, backward compat)
+    createError,     // createError(code, message, details?) → error object
+    CODES,           // Error code constants
 }

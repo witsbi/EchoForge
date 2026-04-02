@@ -1,41 +1,18 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // ECHOFORGE SDK — Error Model
 //
-// Consistent, developer-friendly error codes and shapes.
+// Re-exports from shared error contract for backward compatibility.
+// ForgeError is an alias for EchoError.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const CODES = {
-    WORKER_NOT_FOUND:        "WORKER_NOT_FOUND",
-    ACTION_NOT_FOUND:        "ACTION_NOT_FOUND",
-    VALIDATION_ERROR:        "VALIDATION_ERROR",
-    WORKER_DEFINITION_ERROR: "WORKER_DEFINITION_ERROR",
-    EXECUTION_ERROR:         "EXECUTION_ERROR"
-}
+const { EchoError, createError, CODES } = require("../deps/shared/errors")
 
-/**
- * Lightweight SDK error with a machine-readable code.
- */
-class ForgeError extends Error {
-    /**
-     * @param {string} code   One of the CODES constants
-     * @param {string} message  Human-readable explanation
-     * @param {object} [details]  Optional structured metadata
-     */
+// Backward-compatible alias
+class ForgeError extends EchoError {
     constructor(code, message, details) {
-        super(message)
+        super(code, message, details)
         this.name = "ForgeError"
-        this.code = code
-        this.details = details || null
-    }
-
-    /** Serialize to the shape returned from forge.run() on failure. */
-    toJSON() {
-        return {
-            code: this.code,
-            message: this.message,
-            ...(this.details ? { details: this.details } : {})
-        }
     }
 }
 
-module.exports = { CODES, ForgeError }
+module.exports = { CODES, ForgeError, EchoError, createError }

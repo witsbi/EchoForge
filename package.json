@@ -6,14 +6,22 @@
   "bin": {
     "forge": "./bin/forge.js"
   },
+  "files": [
+    "index.js",
+    "src/",
+    "bin/",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
-    "test": "node tests/sdk.test.js"
+    "test": "node tests/sdk.test.js",
+    "test:golden": "cd golden-path && npm test",
+    "test:all": "node tests/sdk.test.js && cd golden-path && npm test"
   },
   "keywords": [
     "workers",
     "sdk",
     "agents",
-    "echoforge",
     "echoforge"
   ],
   "author": "EchoForge",

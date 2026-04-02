@@ -1,0 +1,8 @@
+# Evaluation assets (not part of the published package)
+golden-path/
+templates/
+deps/
+examples/
+tests/
+echoforge.config.js
+.DS_Store

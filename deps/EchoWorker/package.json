@@ -1,0 +1,18 @@
+{
+  "name": "echoworker-sdk",
+  "version": "1.0.0",
+  "description": "SDK for defining, validating, and testing EchoWorker-compatible workers and plugins. Includes manifest schema, risk classification, lifecycle hooks, and a test harness.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/worker-sdk.test.js"
+  },
+  "keywords": [
+    "workers",
+    "plugins",
+    "sdk",
+    "agents",
+    "echoworker"
+  ],
+  "author": "EchoWorker",
+  "license": "MIT"
+}

@@ -52,12 +52,14 @@ const quietLogger = {
 const {
     defineWorker,
     createForge,
-    validateArgs,
-    createDefaultLogger,
-    createTraceId,
     CODES,
     ForgeError
 } = require("../index")
+
+// Internal imports (not part of public API — used for SDK-level testing only)
+const { validateArgs }        = require("../src/validator")
+const { createDefaultLogger } = require("../src/logger")
+const { createTraceId }       = require("../src/trace")
 
 
 // ═════════════════════════════════════════════════════════════════════════════

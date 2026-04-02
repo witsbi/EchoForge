@@ -1,0 +1,21 @@
+{
+  "name": "echoforge-golden-path",
+  "version": "1.0.0",
+  "description": "End-to-end evaluation of the Echo SDK system: EchoAuth + EchoWorker + EchoForge",
+  "private": true,
+  "scripts": {
+    "setup": "bash setup.sh",
+    "start": "node server.js",
+    "test": "node test.js",
+    "cli": "node cli.js",
+    "demo": "node cli.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.4.0",
+    "echoauth-sdk": "file:../deps/EchoAuth",
+    "echoworker-sdk": "file:../deps/EchoWorker",
+    "echoforge-sdk": "file:.."
+  }
+}
